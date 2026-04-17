@@ -2,7 +2,7 @@ import cv2
 import threading
 
 # Replace with your mobile IP
-IP_CAMERA_URL = 0
+IP_CAMERA_URL = r"C:\Users\HP\OneDrive\Desktop\New folder (2)\app\training.mp4"
 
 latest_frame = None
 camera_running = False
@@ -22,8 +22,9 @@ def start_camera():
 
     while camera_running:
         ret, frame = cap.read()
-        if not ret:
-            break
+        if not ret or frame is None:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            continue
 
         latest_frame = frame
         cv2.imshow("Mobile Camera", frame)
